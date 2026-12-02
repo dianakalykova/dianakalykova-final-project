@@ -1,17 +1,18 @@
-#include "raylib.h"
+#include "raylib.h" // грузит окна графику звуки и тд крч
 
-#include "assets.h"
+#include "assets.h" // папка ассетс крч и внизу пон по названию
 #include "globals.h"
 #include "graphics.h"
 #include "track.h"
 
-void update()
+void update() // логика игры, инпут там, таймеры всякие и тд
 {
-    switch (programState) {
+    switch (programState) { // короче типа if, тут от условия завсит как игра дальше пойдет
     case menuState:
-        // TODO
+        if (IsKeyPressed(KEY_ENTER)) {
         programState = playingState;
         startTime = std::chrono::steady_clock::now() + std::chrono::milliseconds(trackSpacing);
+        }
         break;
     case playingState:
         for (int key = KEY_ONE; key <= KEY_FOUR; key++) {
