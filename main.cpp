@@ -7,28 +7,29 @@
 
 void update() // логика игры, инпут там, таймеры всякие и тд
 {
-    switch (programState) { // короче типа if, тут от условия завсит как игра дальше пойдет
+    switch (programState) { // короче это типа if, тут от условия завсит как игра дальше пойдет
     case menuState:
         if (IsKeyPressed(KEY_ENTER)) {
-        programState = playingState;
+        programState = playingState; // обратно на гейм скрин переходит
+        // через 3 секунды появится трек (trackSpacing)
         startTime = std::chrono::steady_clock::now() + std::chrono::milliseconds(trackSpacing);
         }
         break;
     case playingState:
         for (int key = KEY_ONE; key <= KEY_FOUR; key++) {
             if (IsKeyPressed(key))
-                registerKeyPress(key);
+                registerKeyPress(key); // здесь чекает типа здесь hit or miss было
         }
-
+        // если поздно нажали, то тоже miss
         checkForLateKeys();
 
-        if (dtmsSince(startTime) > track[trackSize - 1].timestamp + trackSpacing) {
+        if (dtmsSince(startTime) > track[trackSize - 1].timestamp + trackSpacing) { // если одну ноту пропустят, то трек заканчивается(проигрывает крч)
             // TODO
         }
 
         break;
     case endState:
-        if (IsKeyPressed(KEY_ENTER)) {
+        if (IsKeyPressed(KEY_ENTER)) { // после того как резы выйдут, на ENTER нажмут и обратно на мейн скрин пойдет
             programState = menuState;
             // TODO
         }
@@ -36,48 +37,48 @@ void update() // логика игры, инпут там, таймеры вся
     }
 }
 
-void draw()
+void draw() // рисует действующий скрин
 {
     switch (programState) {
     case menuState:
-        drawMenu();
+        drawMenu(); // лого и "Press ENTER to start"
         break;
     case playingState:
-        drawFretboard();
-        drawKeys();
-        drawScore();
+        drawFretboard(); // струни и линии вот эти
+        drawKeys(); // падающие ноты
+        drawScore(); // счет и комбо внизу выходит
         break;
     case endState:
-        drawEndScreen();
+        drawEndScreen(); // результаты выходит, ск набрал комбо там и тд
         break;
     }
 }
 
 int main()
 {
-    SetConfigFlags(FLAG_VSYNC_HINT);
-    InitWindow(1280, 720, "Rockstar");
-    SetTargetFPS(60);
-    HideCursor();
+    SetConfigFlags(FLAG_VSYNC_HINT); // кадры с монитором синхронизируются (типа картинка рваться не будет)
+    InitWindow(1280, 720, "Rockstar"); // окно на 1280 на 720 открывается
+    SetTargetFPS(60); // игра на 60 кадров в секунду
+    HideCursor(); // прячем курсор мыши
 
-    InitAudioDevice();
-    InitGraphics();
-    loadImages();
-    loadSounds();
-    loadFonts();
-    loadTrack();
+    InitAudioDevice(); // звук включается
+    InitGraphics(); // размер экрана и размер нот расчитывается
+    loadImages(); // текстуры из даты сюда
+    loadSounds(); // звуки из даты
+    loadFonts(); // шрифт из даты
+    loadTrack(); // ноты копируются в рабочий массив
 
-    while (!WindowShouldClose()) {
-        update();
+    while (!WindowShouldClose()) { // главный цикл игры идет здесь, т.е. каждый кадр будет крутиться пока окно не закроют(Esc или крестиком)
+        update(); // 1)сначала логика прогонятся
 
-        BeginDrawing();
+        BeginDrawing(); // 2)потом кадр сам начинает рисоваться
 
-        ClearBackground(BLACK);
-        draw();
+        ClearBackground(BLACK); // кадр черным заливается 
+        draw(); // рисуется текущий экран(че там по логике было то)
 
-        EndDrawing();
+        EndDrawing(); // показывается уже готовый кадр на экране
     }
-
+    // потом все что загрузили освобождаем в обратном порядке
     unloadTrack();
     unloadFonts();
     unloadSounds();
@@ -85,5 +86,5 @@ int main()
     CloseAudioDevice();
     CloseWindow();
 
-    return 0;
+    return 0; 
 }
