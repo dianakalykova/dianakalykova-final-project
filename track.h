@@ -1,40 +1,52 @@
-#ifndef TRACK_H
+#ifndef TRACK_H // опять защита от двойного подключения как в график.х
 #define TRACK_H
 
-#include "globals.h"
+#include "globals.h" // переменные из  глобалс сюда
 
-inline void loadTrack()
+inline void loadTrack() // загружает трек: копирует ноты и трек1 в новый массив
 {
-    trackSize = track1Size;
-    track = new Pick[trackSize];
+    trackSize = track1Size; // сколько нот в треке (88)
+    track = new Pick[trackSize]; // выделяем память под массив нот
     for (int i = 0; i < trackSize; i++) {
-        track[i] = track1[i];
+        track[i] = track1[i]; // копируем каждую ноту
     }
 }
 
-inline void unloadTrack()
+inline void unloadTrack() // освобождает память, выделенную в loadtrack
 {
     delete[] track;
 }
-
+// проверяем есть ли рядом с моментом ms нота с клавившей key и если есть то помечаем ее сыгранной и true вернется
 inline bool isValidStroke(unsigned int key, long long ms)
 {
     for (int i = 0; i < trackSize; i++) {
-        if (track[i].type == key) {
+        if (track[i].type == key) { // нота той же клавиши
+            // разница во времени меньше 168мс то будет попадание
             if (abs(ms - track[i].timestamp) < reactionEpsilon + forgivenessEpsilon) {
-                track[i].type = KEY_NULL;
+                track[i].type = KEY_NULL; // и вот как раз из графики KEY_NULL помечает ноту сыгранной
                 return true;
             }
         }
     }
-    return false;
+    return false; // подходящей ноты рядом нет
 }
 
-inline void registerKeyPress(unsigned int key)
+inline void registerKeyPress(unsigned int key) // обрабатывает нажатие клавиши: или попадет или ошибку даст
 {
     if (isValidStroke(key, dtmsSince(startTime))) {
-        switch (key) {
-        // TODO
+        switch (key) { // попадание: будет играть звук своей клавиши
+        case KEY_ONE:
+            play(key1Sound);
+            break;
+        case KEY_TWO:
+            play(key2Sound);
+            break;
+        case KEY_THREE:
+            play(key3Sound);
+            break;
+        case KEY_FOUR:
+            play(key4Sound);
+            break;
         }
         // TODO
     } else {
