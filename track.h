@@ -48,9 +48,16 @@ inline void registerKeyPress(unsigned int key) // обрабатывает на�
             play(key4Sound);
             break;
         }
-        // TODO
-    } else {
-        // TODO
+        score += 100; // по 100 очков дается за попадание
+        combo++; // комбо растет на 1
+
+        if (combo > maxCombo) { // самое большое комбо за игру запоминаем
+        maxCombo = combo;
+        }
+    } else { // ошибка: не та клавиша или рядом нет ноты
+        play(keyMissSound); // звук ошибки
+        combo = 0;          // комбо сбрасывается
+        misses++;           // +1 промах
     }
 }
 
