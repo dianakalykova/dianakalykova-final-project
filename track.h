@@ -61,14 +61,18 @@ inline void registerKeyPress(unsigned int key) // обрабатывает на�
     }
 }
 
-inline void checkForLateKeys()
+inline void checkForLateKeys() // ищет ноты, которые пролетели мимо бриджа и не были нажаты
 {
-    const long long ms = dtmsSince(startTime);
+    const long long ms = dtmsSince(startTime); // текущее время трека
     for (int i = 0; i < trackSize; i++) {
+        // нота еще  не сыграна и ее время уже прошло
         if (track[i].type != KEY_NULL && ms > track[i].timestamp) {
+            // опоздали больше чем на 168мс и нажать уже нельзя
             if (ms - track[i].timestamp > reactionEpsilon + forgivenessEpsilon) {
-                track[i].type = KEY_NULL;
-                // TODO
+                track[i].type = KEY_NULL; // Опять же убираем ноту
+                play(keyMissSound); // звук ошибки пушта ноту пропустили
+                combo = 0; // комбо обнуляется после miss
+                misses++; // то что промахнулись засчитываем
             }
         }
     }
