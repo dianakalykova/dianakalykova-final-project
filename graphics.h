@@ -62,7 +62,8 @@ inline void drawFretboard() // рисует гриф, т.е. 4 вертикал�
     const float xOffset = screenSize.x / 2.0f - 2.0f * keySize; // левый край грифа, центр экрана минус ширина двух нот
     const float yLimit = screenSize.y * bridgeOffset; // высота линии бриджа, т.е. 90% экрана
 
-    // TODO
+    // скорость движения нот такая же как у нот в drawkeys, чтобы полосы вместе с ними ехали
+    const float movementSpeed = keySize / static_cast<float>(reactionEpsilon * 2);
 
     for (int i = 0; i < 4; ++i) { // 4 струны, каждая по центру своей полосы
         const float stringX = xOffset + i * keySize + keySize * 0.5f;
