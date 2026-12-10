@@ -66,6 +66,23 @@ inline void drawFretboard() // рисует гриф, т.е. 4 вертикал�
     const float movementSpeed = keySize / static_cast<float>(reactionEpsilon * 2);
     // сколько мс прошло с начала трека
     const long long currentTime = dtmsSince(startTime);
+
+    // номер первой полосы которая еще не проехала бридж
+    int bar = static_cast<int>(currentTime / barsDistance);
+
+    // рисуем полосы снизу вверх пока не дойдем до верха экрана
+    while (true) {
+        const float barTime = bar * barsDistance; // в какой момент трека эта полоса на бридже
+        const float y = yLimit - (barTime - currentTime) * movementSpeed; // где она сейчас на экране
+        
+        if (y < 0.0f) { // полоса выше экрана = дальше рисовать нечего
+            break;
+        }
+        if (y <= yLimit) {
+            DrawLineEx({xOffset, y}, {xOffset + 4.0f * keySize, y}, barsWidth, GRAY);
+        }
+        bar++;
+    }
     
     for (int i = 0; i < 4; ++i) { // 4 струны, каждая по центру своей полосы
         const float stringX = xOffset + i * keySize + keySize * 0.5f;
