@@ -142,7 +142,15 @@ inline void drawEndScreen() // рисуем экран результатов
     };
     drawText(scoreText);
 
-    // TODO
+    Text maxComboText = {
+        "Max Combo: " + std::to_string(maxCombo), // текст + число
+        WHITE, // цвет
+        &defaultFont, // шрифт
+        32.0f, // размер чуть меньше чем у счета
+        3.0f, // расстояние между буквами
+        { 0.5f, 0.52f }
+    };
+    drawText(maxComboText);
 
     drawText(endSubtitle); // надпись где энтер нажимаешь и рестарт делаешь
 }
