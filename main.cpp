@@ -24,14 +24,14 @@ void update() // логика игры, инпут там, таймеры вся
         checkForLateKeys();
 
         if (dtmsSince(startTime) > track[trackSize - 1].timestamp + trackSpacing) { // если одну ноту пропустят, то трек заканчивается(проигрывает крч)
-            // TODO
+            programState = endState; // трек закончился и показываем результат
         }
 
         break;
     case endState:
         if (IsKeyPressed(KEY_ENTER)) { // после того как резы выйдут, на ENTER нажмут и обратно на мейн скрин пойдет
             programState = menuState;
-            // TODO
+            resetGame(); // готовим ноты и статистику к следующей игре
         }
         break;
     }
