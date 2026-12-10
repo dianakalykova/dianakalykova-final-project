@@ -148,9 +148,19 @@ inline void drawEndScreen() // рисуем экран результатов
         &defaultFont, // шрифт
         32.0f, // размер чуть меньше чем у счета
         3.0f, // расстояние между буквами
-        { 0.5f, 0.52f }
+        { 0.5f, 0.52f } // по центру и 52% сверху
     };
     drawText(maxComboText);
+
+    Text missesText = {
+        "Misses: " + std::to_string(misses),
+        WHITE,
+        &defaultFont,
+        32.0f,
+        3.0f,
+        { 0.5f, 0.62f } // на 10% ниже экрана
+    };
+    drawText(missesText);
 
     drawText(endSubtitle); // надпись где энтер нажимаешь и рестарт делаешь
 }
