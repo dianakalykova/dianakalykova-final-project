@@ -64,7 +64,9 @@ inline void drawFretboard() // рисует гриф, т.е. 4 вертикал�
 
     // скорость движения нот такая же как у нот в drawkeys, чтобы полосы вместе с ними ехали
     const float movementSpeed = keySize / static_cast<float>(reactionEpsilon * 2);
-
+    // сколько мс прошло с начала трека
+    const long long currentTime = dtmsSince(startTime);
+    
     for (int i = 0; i < 4; ++i) { // 4 струны, каждая по центру своей полосы
         const float stringX = xOffset + i * keySize + keySize * 0.5f;
         DrawLineEx({ stringX, 0 }, { stringX, yLimit }, stringWidth, WHITE);
